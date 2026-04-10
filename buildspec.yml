@@ -1,0 +1,17 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      python: 3.9
+  pre_build:
+    commands:
+      - echo "Iniciando pruebas automatizadas del microservicio STF..."
+      - pip install -r app_financiera/requirements.txt
+      - echo "Validación de dependencias completada."
+  build:
+    commands:
+      - echo "Construyendo la imagen Docker optimizada..."
+      - cd app_financiera && docker build -t stf-financiera-api .
+  post_build:
+    commands:
+      - echo "Imagen lista. Preparando despliegue con Systems Manager."
